@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A student data story exploring India's Aadhaar digital identity system, digital payments, privacy and access.">
+<title>India's Digital Identity Revolution | A Data Story</title>
+<style>
+:root{--ink:#17212b;--muted:#5d6872;--paper:#fbfaf7;--card:#fff;--saffron:#e58a35;--green:#27845b;--blue:#245b78;--line:#e8e3da;--pale:#f2eee7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:#145c82;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#0b354c}
+header{background:linear-gradient(115deg,#fff7ed 0%,#fff 48%,#edf6ef 100%);border-bottom:1px solid var(--line)}
+nav{max-width:1120px;margin:auto;padding:17px 24px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.02em}.navlinks{display:flex;gap:17px;flex-wrap:wrap;font-size:.9rem}.navlinks a{text-decoration:none;color:var(--ink)}
+.hero{max-width:1120px;margin:auto;padding:76px 24px 82px;display:grid;grid-template-columns:1.35fr .65fr;gap:42px;align-items:center}
+.kicker{text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;font-weight:800;color:var(--green)}
+h1{font-size:clamp(2.5rem,6vw,5rem);line-height:1.02;letter-spacing:-.055em;margin:14px 0 22px;max-width:780px}
+.lead{font-size:1.2rem;line-height:1.55;color:#3d4b56;max-width:720px}
+.hero-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:25px;box-shadow:0 16px 40px #28323a0d}
+.hero-card .big{font-size:3.1rem;font-weight:850;letter-spacing:-.06em;line-height:1;color:var(--blue)}
+.hero-card p{color:var(--muted);margin-bottom:0}
+.flag{height:7px;border-radius:9px;background:linear-gradient(90deg,#e58a35 0 33%,#fff 33% 66%,#27845b 66%);margin:0 0 22px}
+main{max-width:1000px;margin:auto;padding:0 24px}
+section{padding:66px 0;border-bottom:1px solid var(--line);scroll-margin-top:30px}
+.eyebrow{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--green);font-weight:800}
+h2{font-size:clamp(1.8rem,4vw,2.65rem);line-height:1.13;letter-spacing:-.035em;margin:8px 0 18px}
+h3{font-size:1.25rem;line-height:1.25;margin:0 0 10px}
+p{margin:0 0 16px}.muted{color:var(--muted)}.small{font-size:.88rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:25px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.kpi{font-size:2rem;font-weight:850;letter-spacing:-.05em;color:var(--blue);line-height:1.1;margin:8px 0}
+.kpi-label{font-size:.85rem;color:var(--muted)}
+.callout{border-left:4px solid var(--saffron);padding:15px 18px;background:#fff8ef;border-radius:0 12px 12px 0;margin:22px 0}
+.chart{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;margin:24px 0}
+.chart-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.chart-tag{font-size:.75rem;font-weight:800;color:var(--green);text-transform:uppercase;letter-spacing:.1em}
+svg{width:100%;height:auto;display:block;margin:14px 0}
+.chart-note{background:var(--pale);border-radius:12px;padding:14px 16px;font-size:.92rem}
+.chart-note strong{color:var(--ink)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.timeline{border-left:2px solid #d8d1c6;margin:28px 0 0 8px;padding-left:24px}
+.event{position:relative;padding:0 0 25px}.event:before{content:"";position:absolute;left:-31px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--saffron);border:3px solid var(--paper)}
+.year{font-weight:850;color:var(--green);font-size:.9rem;letter-spacing:.04em}
+details{border:1px solid var(--line);border-radius:12px;padding:14px 17px;background:#fff;margin:12px 0}
+summary{font-weight:750;cursor:pointer}
+ul{padding-left:21px}li{margin:7px 0}
+footer{background:#17212b;color:#eef2f2;padding:42px 24px;margin-top:30px}
+footer .inner{max-width:1000px;margin:auto}footer a{color:#b9e0d0}footer p{color:#d4dcdf}
+.sources li{font-size:.9rem;margin:12px 0}
+.pill{display:inline-block;background:#e9f2ed;color:#216447;padding:4px 10px;border-radius:99px;font-size:.78rem;font-weight:750}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:48px}.grid,.two{grid-template-columns:1fr}.navlinks{gap:10px}.hero-card{max-width:420px}section{padding:48px 0}}
+</style>
+</head>
+<body>
+<header>
+<nav><div class="brand">DATA STORIES / INDIA</div><div class="navlinks">
+<a href="#overview">Overview</a><a href="#identity">Aadhaar</a><a href="#payments">Payments</a><a href="#access">Digital divide</a><a href="#privacy">Privacy</a><a href="#sources">Sources</a>
+</div></nav>
+<div class="hero">
+<div>
+<div class="flag"></div><div class="kicker">A global data story · India</div>
+<h1>India's Digital Identity Revolution</h1>
+<p class="lead">How Aadhaar connects identity, public services and financial access—and what happens when a country builds everyday life around data.</p>
+<p><span class="pill">Technology</span> <span class="pill">Economy</span> <span class="pill">Privacy &amp; equality</span></p>
+</div>
+<div class="hero-card">
+<div class="kicker">The central question</div>
+<p style="font-size:1.15rem;font-weight:750;line-height:1.4">Can a digital identity system make public services more accessible while still protecting people's privacy and ensuring no one is left out?</p>
+<div class="big">145.32 cr</div>
+<p> Aadhaar numbers generated, according to UIDAI's dashboard updated September 28, 2026. “Cr” means crore, or ten million.</p>
+</div>
+</div>
+</header>
+<main>
+<section id="overview">
+<div class="eyebrow">01 / Focus &amp; context</div>
+<h2>A national identity layer for a digital society</h2>
+<p>India's Aadhaar program gives enrolled residents a unique 12-digit identification number linked to demographic and biometric information. The Aadhaar Act was enacted in 2016 and established the Unique Identification Authority of India (UIDAI) as the statutory authority responsible for the system. Aadhaar was designed to support identity verification and the delivery of certain government benefits and services.</p>
+<p>This story focuses on three connected questions: how large the identity system has become, how digital payments have grown alongside it, and whether access to digital services is equally available across India.</p>
+<div class="callout"><strong>Important distinction:</strong> Aadhaar is an identity and authentication system. UPI is a separate instant-payment system. Aadhaar can support specific services such as the Aadhaar Enabled Payment System (AePS), but ordinary UPI payments do not automatically require an Aadhaar number or fingerprint.</div>
+<div class="grid">
+<div class="card"><div class="kicker">Identity</div><h3>Who are you?</h3><p class="small">Aadhaar supports identity authentication using demographic information, biometrics or one-time passwords, depending on the service.</p></div>
+<div class="card"><div class="kicker">Payments</div><h3>How does money move?</h3><p class="small">UPI enables bank-to-bank digital payments. AePS uses Aadhaar authentication for certain basic banking services.</p></div>
+<div class="card"><div class="kicker">Rights</div><h3>Who is protected?</h3><p class="small">The expansion of digital systems raises questions about privacy, security, consent, errors and access for people with limited connectivity.</p></div>
+</div>
+</section>
+
+<section id="identity">
+<div class="eyebrow">02 / Visualization one</div>
+<h2>Aadhaar at extraordinary scale</h2>
+<p>UIDAI's public dashboard reports a system operating at a scale that touches identity verification and digital services across the country. These figures show the volume of the infrastructure—not whether every interaction succeeds or benefits every resident equally.</p>
+<div class="chart">
+<div class="chart-head"><div><div class="chart-tag">UIDAI dashboard · 28 September 2026</div><h3>Three measures of Aadhaar's reach</h3></div><span class="pill">Custom data display</span></div>
+<div class="grid">
+<div class="card"><div class="kpi">145.32 cr</div><div class="kpi-label">Aadhaar numbers generated</div></div>
+<div class="card"><div class="kpi">18,563.58 cr</div><div class="kpi-label">Authentication transactions done</div></div>
+<div class="card"><div class="kpi">2,632.51 cr</div><div class="kpi-label">e-KYC transactions completed</div></div>
+</div>
+<div class="chart-note"><strong>How to read it:</strong> The first number counts generated identity numbers; the other two count transactions over time. One person may generate many authentication or e-KYC events, so these numbers should not be compared as if they were counts of different people.</div>
+</div>
+<div class="two">
+<div><h3>Why it matters</h3><p>Aadhaar's scale can make identity checks faster and support services that need to verify a person's identity. It is also a major example of digital public infrastructure: a shared system that other institutions can build services around.</p></div>
+<div><h3>What it does not tell us</h3><p>The dashboard does not, by itself, reveal how many people were denied a service, how often authentication failed, how accurately records match real people, or whether residents have meaningful alternatives when the system does not work for them.</p></div>
+</div>
+</section>
+
+<section id="payments">
+<div class="eyebrow">03 / Visualization two</div>
+<h2>Digital payments grew from a niche to a daily habit</h2>
+<p>India's Unified Payments Interface (UPI), launched in 2016, allows people to transfer money between bank accounts through participating apps and banks. Government figures report a sharp increase in annual transaction volume over the system's first decade.</p>
+<div class="chart">
+<div class="chart-head"><div><div class="chart-tag">UPI annual transaction volume</div><h3>From 2 crore to 24,161.69 crore transactions</h3></div><span class="pill">Custom bar chart</span></div>
+<svg viewBox="0 0 800 270" role="img" aria-label="Bar chart comparing UPI annual transaction volume: 2 crore in fiscal year 2016-17 and 24,161.69 crore in fiscal year 2025-26">
+<line x1="85" y1="220" x2="755" y2="220" stroke="#b9c1c4" stroke-width="2"/>
+<rect x="190" y="219.5" width="125" height=".5" fill="#e58a35"/>
+<rect x="480" y="35" width="125" height="185" rx="8" fill="#27845b"/>
+<text x="252" y="204" text-anchor="middle" font-size="17" fill="#17212b">2 cr</text>
+<text x="542" y="25" text-anchor="middle" font-size="20" font-weight="800" fill="#17212b">24,161.69 cr</text>
+<text x="252" y="248" text-anchor="middle" font-size="16" fill="#5d6872">FY 2016–17</text>
+<text x="542" y="248" text-anchor="middle" font-size="16" fill="#5d6872">FY 2025–26</text>
+<text x="420" y="280" text-anchor="middle" font-size="12" fill="#5d6872">Annual transactions (crore)</text>
+</svg>
+<div class="chart-note"><strong>Headline:</strong> The Ministry of Finance reports that annual UPI volume rose almost 12,000-fold between FY 2016–17 and FY 2025–26. FY 2025–26 is the Indian financial year, not the calendar year.</div>
+</div>
+<div class="two">
+<div><h3>Why it matters</h3><p>UPI makes small, frequent digital payments possible for consumers and merchants. It shows how shared digital infrastructure can reshape everyday commerce, from paying a shopkeeper to splitting a bill.</p></div>
+<div><h3>What it does not tell us</h3><p>Transaction volume is not the same as the number of people using UPI. A person can make many payments. The total also does not show failed transactions, fraud, unequal access to smartphones or the distribution of benefits among income groups.</p></div>
+</div>
+<div class="callout"><strong>Where Aadhaar-linked banking fits:</strong> AePS is a distinct service that uses Aadhaar authentication for functions such as cash withdrawal, balance enquiry and fund transfers through banking touchpoints. The Reserve Bank of India has also highlighted fraud risks involving AePS operators and customer credentials, and issued stronger due-diligence directions in 2025.</div>
+</section>
+
+<section id="access">
+<div class="eyebrow">04 / Visualization three</div>
+<h2>Digital access is not evenly distributed</h2>
+<p>India has hundreds of millions of internet connections, but the number of subscriptions per 100 people differs substantially between urban and rural areas. This matters because digital identity and payment systems are most useful when people can reliably access a phone, network and support.</p>
+<div class="chart">
+<div class="chart-head"><div><div class="chart-tag">TRAI figures · March 2025</div><h3>Internet subscriptions per 100 population</h3></div><span class="pill">Custom comparison</span></div>
+<svg viewBox="0 0 800 300" role="img" aria-label="Bar chart: rural internet subscriptions 45.03 per 100 population, urban 110.79 per 100 population">
+<g fill="#5d6872" font-size="15"><text x="30" y="82">Rural</text><text x="30" y="174">Urban</text></g>
+<rect x="145" y="48" width="500" height="48" rx="7" fill="#f0eee9"/>
+<rect x="145" y="48" width="187.6" height="48" rx="7" fill="#e58a35"/>
+<rect x="145" y="140" width="500" height="48" rx="7" fill="#f0eee9"/>
+<rect x="145" y="140" width="461.3" height="48" rx="7" fill="#27845b"/>
+<g fill="#17212b" font-size="18" font-weight="800"><text x="345" y="79">45.03</text><text x="620" y="171">110.79</text></g>
+<g fill="#899197" font-size="12"><text x="145" y="224">0</text><text x="312" y="224">40</text><text x="478" y="224">80</text><text x="640" y="224">120</text></g>
+<line x1="145" y1="205" x2="645" y2="205" stroke="#b9c1c4"/>
+<text x="395" y="263" text-anchor="middle" fill="#5d6872" font-size="14">Subscriptions per 100 people (not unique individuals)</text>
+</svg>
+<div class="chart-note"><strong>How to read it:</strong> Urban areas had about 2.46 times as many internet subscriptions per 100 people as rural areas in March 2025. The urban figure can exceed 100 because one person may have multiple subscriptions or connections.</div>
+</div>
+<div class="two">
+<div><h3>Why it matters</h3><p>A digital service can be formally available nationwide and still be harder to use for people with weaker connectivity, shared devices, limited digital skills or less access to help. Rural connectivity is therefore part of the inclusion question—not a side issue.</p></div>
+<div><h3>What it does not tell us</h3><p>Subscriptions are not the same as unique users, reliable coverage, affordability or digital literacy. These figures also do not show differences by gender, age, disability, income or state. They are a useful indicator, not a complete picture of the digital divide.</p></div>
+</div>
+</section>
+
+<section id="privacy">
+<div class="eyebrow">05 / Culture, governance &amp; rights</div>
+<h2>The debate: convenience, inclusion and control</h2>
+<p>Aadhaar sits at the intersection of state capacity and individual rights. Supporters point to easier identity verification and the possibility of more efficient service delivery. Critics and courts have raised concerns about privacy, proportionality, surveillance risks, data security and what happens when access depends on successful authentication.</p>
+<div class="timeline">
+<div class="event"><div class="year">2016 · Aadhaar Act</div><p>India enacted the Aadhaar Act, establishing UIDAI as a statutory authority and providing a legal basis for Aadhaar use in specified government benefit and service contexts.</p></div>
+<div class="event"><div class="year">2018 · Supreme Court ruling</div><p>The Supreme Court upheld Aadhaar's constitutional validity in large part, while limiting some uses. It rejected compulsory Aadhaar linking for bank accounts and mobile SIM verification, among other restrictions. The judgment considered privacy and proportionality.</p></div>
+<div class="event"><div class="year">2023 · Data protection law</div><p>India enacted the Digital Personal Data Protection Act, creating a national framework for processing digital personal data and setting out principles such as consent, purpose limitation, security and accountability.</p></div>
+<div class="event"><div class="year">2025 · DPDP Rules notified</div><p>The government notified the Digital Personal Data Protection Rules on 14 November 2025. The official commencement schedule phases provisions in over time, so the law should not be described as if every obligation took effect on the same day.</p></div>
+</div>
+<div class="callout"><strong>Critical question:</strong> A system can be efficient for most users and still create serious problems for people whose biometrics fail, whose records are inaccurate, or who lack reliable connectivity. Good digital governance needs accessible alternatives, transparent accountability and effective ways to challenge errors.</div>
+</section>
+
+<section id="global">
+<div class="eyebrow">06 / Global connections</div>
+<h2>India is part of a worldwide shift toward digital public infrastructure</h2>
+<p>Many governments are building digital identity, payments and data-sharing systems to make public services and economic activity more efficient. India's experience illustrates both the potential and the trade-offs of doing this at national scale.</p>
+<div class="two">
+<div class="card"><h3>What travels globally</h3><p>Digital identity and interoperable payment platforms can reduce friction in transactions, support service delivery and create infrastructure that businesses and public agencies can reuse.</p></div>
+<div class="card"><h3>What depends on local context</h3><p>Outcomes depend on national laws, public trust, infrastructure, language, inequality, administrative capacity and the availability of non-digital alternatives. A model that works in one country cannot simply be copied into another.</p></div>
+</div>
+<p>India's case also raises a global power question: who controls the identity infrastructure, who can access the data, who is responsible when systems fail, and who gets excluded when services become digital-first?</p>
+</section>
+
+<section id="reflection">
+<div class="eyebrow">07 / Personal reflection</div>
+<h2>What this data story reveals</h2>
+<p><strong>Draft reflection—edit this to reflect your own experience and what you learned:</strong></p>
+<p>Before researching this topic, I mainly thought of Aadhaar as a national identification number. I learned that it is part of a much larger digital ecosystem connected to government services, identity verification and certain banking services. I was surprised by the scale of Aadhaar and the growth of UPI, but I also learned that a large number of transactions does not automatically mean everyone benefits equally.</p>
+<p>The biggest question I still have is how India can continue expanding digital services while protecting personal information and making sure people are not denied essential services because of technical problems or limited internet access. This project showed me that data and technology are not neutral: the way systems are designed and governed can affect people's everyday opportunities.</p>
+</section>
+
+<section id="sources">
+<div class="eyebrow">08 / Sources &amp; credits</div>
+<h2>Where the information comes from</h2>
+<p>The three visualizations on this site were created for this project using figures from the sources below. All figures are labeled with their reporting date or period. “Crore” means 10 million.</p>
+<ol class="sources">
+<li><strong>Unique Identification Authority of India (UIDAI).</strong> <a href="https://www.uidai.gov.in/te/aadhaar-dashboard" target="_blank" rel="noopener">Aadhaar Dashboard</a>. Dashboard metrics used for Aadhaar numbers generated, authentication transactions and e-KYC transactions; last updated 28 September 2026.</li>
+<li><strong>Ministry of Finance, Press Information Bureau.</strong> <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2257087&amp;lang=1&amp;reg=1" target="_blank" rel="noopener">“UPI completes 10 glorious years…”</a>, 30 April 2026. Source for annual UPI transaction volume in FY 2016–17 and FY 2025–26.</li>
+<li><strong>Department of Telecommunications / TRAI.</strong> <a href="https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2143158&amp;lang=2&amp;reg=3" target="_blank" rel="noopener">Telecom Services Yearly Performance Indicators, 2024–25</a>. Source for rural and urban internet subscriptions per 100 population at March 2025.</li>
+<li><strong>Unique Identification Authority of India.</strong> <a href="https://uidai.gov.in/en/aadhaar-act" target="_blank" rel="noopener">The Aadhaar Act, 2016 and timeline of key legal events.</a></li>
+<li><strong>Supreme Court of India.</strong> <a href="https://webapi.sci.gov.in/supremecourt/2012/35071/35071_2012_Judgement_26-Sep-2018.pdf" target="_blank" rel="noopener">Justice K.S. Puttaswamy v. Union of India</a>, judgment dated 26 September 2018.</li>
+<li><strong>Press Information Bureau, Government of India.</strong> <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190655&amp;lang=1&amp;reg=3" target="_blank" rel="noopener">“DPDP Rules, 2025 Notified”</a>, 17 November 2025. Source for the Data Protection Act and Rules overview.</li>
+<li><strong>Reserve Bank of India.</strong> <a href="https://www.rbi.org.in/Scripts/FS_Glossary.aspx?fn=9" target="_blank" rel="noopener">Payment and Settlement Systems glossary: AePS.</a></li>
+<li><strong>Reserve Bank of India.</strong> <a href="https://www.rbi.org.in/scripts/RTGS_Notification.aspx?Id=12877" target="_blank" rel="noopener">Aadhaar Enabled Payment System – Due Diligence of AePS Touchpoint Operators</a>, 27 June 2025.</li>
+</ol>
+<h3>Tools and credits</h3>
+<p>Website layout, written synthesis and three custom chart displays prepared with assistance from ChatGPT (OpenAI, 2026). Data values are attributed to the original government sources above. No external photographs are used in this draft.</p>
+</section>
+</main>
+<footer><div class="inner"><div class="kicker" style="color:#b9e0d0">The takeaway</div><h2 style="color:#fff">Digital progress should be measured by who it helps—and who it leaves behind.</h2><p>This project is a student-created interpretation of public data, not an official government publication. Data current to the source dates listed above.</p><p><a href="#overview">Back to the beginning ↑</a></p></div></footer>
+</body>
+</html>
